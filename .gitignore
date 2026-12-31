@@ -1,2 +1,7 @@
 _site
-.sass-cache
+.jekyll-cache
+.claude/worktrees
+.direnv/
+.devenv/
+node_modules/
+vendor/

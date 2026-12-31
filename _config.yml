@@ -1,7 +1,6 @@
 # Site settings
 title: Random Musings
 author: Erik Mikkelson
-email: ErikMikkelson@gmail.com
 description: A personal blog about software engineering.
 baseurl: ""
 url: "https://erikmikkelson.github.io"
@@ -9,5 +8,17 @@ twitter_username: ErikMikkelson
 github_username: ErikMikkelson
 
 # Build settings
-markdown: redcarpet
-highlighter: pygments
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+# Shiki colours the code after Jekyll builds the pages: tools/highlight.
+kramdown:
+  syntax_highlighter_opts:
+    disable: true
+exclude:
+  - justfile
+  - nix
+  - package.json
+  - pnpm-lock.yaml
+  - tools
+  - vitest.config.mjs

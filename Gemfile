@@ -1,7 +1,9 @@
 source 'https://rubygems.org'
 
-require 'json'
-require 'open-uri'
-versions = JSON.parse(open('https://pages.github.com/versions.json').read)
+gem 'jekyll', '~> 4.4'
+gem 'bigdecimal' # Jekyll's Liquid needs it, and Ruby 3.4 no longer bundles it.
 
-gem 'github-pages', versions['github-pages']
+group :jekyll_plugins do
+  gem 'jekyll-feed'
+  gem 'jekyll-seo-tag'
+end
