@@ -21,10 +21,11 @@ inputs.devenv.lib.mkShell {
 
       packages = [
         pkgs.corepack
-        pkgs.just
-        pkgs.ruby_3_4
-        # Ruby's own Bundler is older than its RubyGems, and warns on every run.
-        (pkgs.lib.hiPrio (pkgs.bundler.override { ruby = pkgs.ruby_3_4; }))
+        pkgs.just # the justfile: every command the repository runs
+        pkgs.ruby_4_0
+        # treefmt.toml names each formatter, and allow-missing-formatter is false: one missing here fails `format`.
+        pkgs.treefmt
+        pkgs.nixfmt # *.nix
       ];
       env.BUNDLE_PATH = "vendor/bundle";
 

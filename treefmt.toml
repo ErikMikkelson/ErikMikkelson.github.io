@@ -1,0 +1,10 @@
+# One CLI to format the tree - https://github.com/numtide/treefmt
+# `treefmt --ci` is the `format` check; nix/modules/devShell.nix provides every formatter named here.
+
+allow-missing-formatter = false
+on-unmatched = "debug"
+walk = "git"
+
+[formatter.nix]
+command = "nixfmt"
+includes = ["*.nix"]
