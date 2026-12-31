@@ -20,5 +20,7 @@ exclude:
   - nix
   - package.json
   - pnpm-lock.yaml
+  - README.md
   - tools
+  - treefmt.toml
   - vitest.config.mjs
